@@ -126,3 +126,86 @@ The Final stage will cover ACID Transactions, Basic Security, and Analysing Quer
 - **B+-tree Analysis:** Analyze lookup, range query, and insertion I/O costs using the external memory model.
 - **Logical Query Plans:** Construct equivalent query plans for the existing Genre Search query.
 - **Query Optimization:** Analyze how pushing selections through joins can affect query execution cost.
+
+
+## Final Sprint Progress
+
+- **Transactions:** Implemented COMMIT and ROLLBACK tests
+  using rating updates and deletions.
+
+- **Security:** Implemented a read-only user with SELECT
+  privileges and tests for INSERT, UPDATE and DELETE
+  restrictions.
+
+- **B+-Tree Analysis:** Analyzed lookup, range queries,
+  insertion and node splitting using the External Memory Model.
+
+- **Logical Query Plans:** Constructed two equivalent
+  logical query plans for the existing genre search query.
+
+- **Query Optimization:** Compared intermediate result sizes
+  and examined physical query plans using EXPLAIN.
+
+The theoretical analysis shows that pushing selections
+before joins reduces the intermediate result size from
+55 to 23 tuples, a reduction of 58.18%.
+
+## Current Limitations
+
+The current dataset is too small for meaningful query
+performance testing.
+
+Concurrent transactions, isolation levels and database
+recovery have not been fully explored.
+
+The project also lacks a graphical user interface.
+
+## Hypothetical Next Sprint
+
+- Test concurrent transactions and database recovery.
+- Evaluate query performance using larger datasets.
+- Develop a web interface and conduct usability testing.
+
+See [Next Sprint Planning](final/next_sprint.md) for more
+details and success criteria.
+
+## Final Sprint Files
+
+| File | Purpose |
+|---|---|
+| final/transactions.sql | Tests COMMIT and ROLLBACK |
+| final/authorisation.sql | Creates a read-only user |
+| final/reader_test.sql | Tests user privileges |
+| final/btree_analysis.md | Analyzes B+-Tree I/O costs |
+| final/query_optimization.md | Compares logical and physical query plans |
+| final/next_sprint.md | Describes future development goals |
+| final/video.sql | Runs the final demonstration |
+
+## How to Run Final Sprint
+
+Requirements: MySQL 8.0.18 or later.
+
+Make sure the Sprint 2 dataset is loaded and run
+the following commands from the repository root.
+
+Create the read-only user using an administrator account
+(only required once):
+
+```sql
+SOURCE final/authorisation.sql
+```
+
+Save the generated password and run the demonstration:
+
+```sql
+SOURCE final/video.sql
+```
+
+Enter the read-only user password when prompted.
+
+ERROR 1142 is expected during the INSERT, UPDATE
+and DELETE tests.
+
+The reader connection uses port 3307 by default.
+Change the port in video.sql if necessary.
+
