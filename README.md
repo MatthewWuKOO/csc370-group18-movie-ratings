@@ -185,24 +185,19 @@ details and success criteria.
 
 Requirements: MySQL 8.0.18 or later.
 
-Make sure the Sprint 2 dataset is loaded and run
-the following commands from the repository root.
-
-Create the read-only user using an administrator account
-(only required once):
-
-```sql
-SOURCE final/authorisation.sql
-```
-
-Save the generated password and run the demonstration:
+Open the MySQL client from the repository root and run:
 
 ```sql
 SOURCE final/video.sql
 ```
 
-Enter the read-only user password when prompted.
+This script resets the project tables, loads the Sprint 2
+dataset and runs the main Final Sprint demonstrations.
 
+User authorisation tests are provided separately:
+
+- `final/authorisation.sql`: Run as an administrator.
+- `final/reader_test.sql`: Run as the read-only user.
 ERROR 1142 is expected during the INSERT, UPDATE
 and DELETE tests.
 
