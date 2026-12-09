@@ -206,6 +206,4 @@ Enter the read-only user password when prompted.
 ERROR 1142 is expected during the INSERT, UPDATE
 and DELETE tests.
 
-The reader connection uses port 3307 by default.
-Change the port in video.sql if necessary.
 
